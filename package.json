@@ -1,0 +1,40 @@
+{
+  "name": "@escherize/probe",
+  "version": "0.1.0",
+  "description": "Inspect Gleam source files: list top-level declarations with line ranges, types, and signatures.",
+  "type": "module",
+  "bin": {
+    "gleam-probe": "bin/gleam-probe.mjs"
+  },
+  "files": [
+    "bin/",
+    "build/dev/javascript/**/*.mjs",
+    "build/dev/javascript/**/package.json",
+    "src/",
+    "gleam.toml",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "gleam build --target javascript",
+    "prepack": "gleam build --target javascript",
+    "test": "gleam test --target javascript"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["gleam", "parser", "cli", "ast", "introspection"],
+  "author": "Bryan Maass",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/escherize/probe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/escherize/probe/issues"
+  },
+  "homepage": "https://github.com/escherize/probe#readme",
+  "publishConfig": {
+    "access": "public"
+  }
+}

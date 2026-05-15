@@ -1,0 +1,9 @@
+build/dev/javascript/**/_gleam_artefacts/
+build/dev/javascript/**/*.erl
+build/dev/erlang/
+build/prod/
+build/packages/
+build/*.lock
+.github/
+test/
+*.log
