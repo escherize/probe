@@ -29,8 +29,7 @@ fn expand_path(path: String) -> Result(List(String), String) {
 
 fn walk_dir(root: String) -> Result(List(String), String) {
   case simplifile.get_files(root) {
-    Ok(files) ->
-      Ok(list.filter(files, fn(f) { string.ends_with(f, ".gleam") }))
+    Ok(files) -> Ok(list.filter(files, fn(f) { string.ends_with(f, ".gleam") }))
     Error(e) -> Error("Failed to walk " <> root <> ": " <> describe(e))
   }
 }

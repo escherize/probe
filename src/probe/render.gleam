@@ -17,13 +17,10 @@ fn file_block(r: FileResult, show_doc: Bool) -> String {
   let FileResult(path, decls) = r
   let count = int.to_string(list.length(decls))
   let header = path <> " (" <> count <> " decls)"
-  let #(imports, others) =
-    list.partition(decls, fn(d) { d.kind == ImportKind })
+  let #(imports, others) = list.partition(decls, fn(d) { d.kind == ImportKind })
   let import_line = case imports {
     [] -> ""
-    _ ->
-      "imports: "
-      <> string.join(list.map(imports, fn(d) { d.name }), ", ")
+    _ -> "imports: " <> string.join(list.map(imports, fn(d) { d.name }), ", ")
   }
   let rows = list.map(others, fn(d) { row(d, show_doc) })
   let body_parts =
@@ -40,10 +37,7 @@ fn row(d: Decl, show_doc: Bool) -> String {
   let line_tag = case d.line_start == d.line_end {
     True -> "L" <> int.to_string(d.line_start)
     False ->
-      "L"
-      <> int.to_string(d.line_start)
-      <> "-"
-      <> int.to_string(d.line_end)
+      "L" <> int.to_string(d.line_start) <> "-" <> int.to_string(d.line_end)
   }
   let vis = case d.public {
     True -> "pub "

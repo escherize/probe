@@ -1,8 +1,8 @@
+import glance
 import gleam/int
 import gleam/list
 import gleam/option.{None, Some}
 import gleam/string
-import glance
 import probe/line_index.{type LineIndex}
 import probe/type_print
 
@@ -58,9 +58,7 @@ pub fn from_module(
   let imports = list.map(mod.imports, fn(d) { from_import(d.definition, idx) })
   list.flatten([imports, types, aliases, consts, fns])
   |> list.sort(fn(a, b) { int.compare(a.line_start, b.line_start) })
-  |> list.map(fn(d) {
-    Decl(..d, doc: extract_doc(lines, d.line_start))
-  })
+  |> list.map(fn(d) { Decl(..d, doc: extract_doc(lines, d.line_start)) })
 }
 
 /// Walks upward from the line above `line_start`, skipping `@attr(...)` lines,
@@ -73,11 +71,7 @@ fn extract_doc(lines: List(String), line_start: Int) -> String {
   |> string.join("\n")
 }
 
-fn collect_doc(
-  lines: List(String),
-  idx: Int,
-  acc: List(String),
-) -> List(String) {
+fn collect_doc(lines: List(String), idx: Int, acc: List(String)) -> List(String) {
   case idx < 0 {
     True -> acc
     False ->
@@ -206,8 +200,7 @@ fn from_type_alias(t: glance.TypeAlias, idx: LineIndex) -> Decl {
     [] -> ""
     ps -> "(" <> string.join(ps, ", ") <> ")"
   }
-  let sig =
-    "type " <> t.name <> params <> " = " <> type_print.render(t.aliased)
+  let sig = "type " <> t.name <> params <> " = " <> type_print.render(t.aliased)
   Decl(
     kind: TypeAliasKind,
     name: t.name,

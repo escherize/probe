@@ -1,14 +1,14 @@
 import argv
+import glance
 import gleam/io
 import gleam/list
-import glance
 import glint
-import simplifile
 import probe/decl
 import probe/exit
 import probe/line_index
 import probe/render.{type FileResult, FileResult}
 import probe/scan
+import simplifile
 
 pub const version = "0.1.0"
 

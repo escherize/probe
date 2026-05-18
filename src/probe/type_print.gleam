@@ -1,7 +1,7 @@
+import glance
 import gleam/list
 import gleam/option.{type Option, None, Some}
 import gleam/string
-import glance
 
 pub fn render(t: glance.Type) -> String {
   case t {

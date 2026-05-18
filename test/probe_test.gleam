@@ -1,6 +1,6 @@
+import glance
 import gleam/list
 import gleeunit
-import glance
 import probe/decl
 import probe/line_index
 
@@ -55,8 +55,7 @@ pub fn function_signature_test() {
   let assert Ok(mod) = glance.module(sample)
   let idx = line_index.build(sample)
   let decls = decl.from_module(mod, idx, sample)
-  let assert Ok(greet) =
-    list.find(decls, fn(d) { d.name == "greet" })
+  let assert Ok(greet) = list.find(decls, fn(d) { d.name == "greet" })
   assert greet.kind == decl.FunctionKind
   assert greet.public == True
   assert greet.return == "String"
